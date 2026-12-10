@@ -17,6 +17,7 @@ jobs:
         creds: ${{secrets.AZURE_CREDENTIALS}}
     - name: Run Azure Machine Learning training job
       run: |
+       az account lists --output table     
        az account set --subscription "Azure subscription 1"
        az ml job create -f src/job.yml --stream --resource-group ai300-l0ba6081831644cdaae --workspace-name mlw-ai300-l0ba6081831644cdaae    
 
